@@ -1,0 +1,6 @@
+[submodule "telemetry-frontend"]
+	path = telemetry-frontend
+	url = https://github.com/flax3lbs/telemetry-frontend
+[submodule "telemetry-backend"]
+	path = telemetry-backend
+	url = https://github.com/flax3lbs/telemetry-backend
