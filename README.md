@@ -9,10 +9,6 @@ A REST API that stores satellite telemetry, and a web dashboard for viewing, fil
 
 Each folder has its own README with more detail.
 
-**Live demo:** _link to be added_
-
-The demo is the dashboard on its own, with sample data that stays in your browser. It doesn't use the API.
-
 ## Run it
 
 You need Python 3.11 or newer, and Node.js 22.12 or newer (22, 24 or 26). The API and the dashboard each need their own terminal. Start both from this folder.
