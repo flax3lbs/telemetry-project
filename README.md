@@ -4,8 +4,8 @@ A REST API that stores satellite telemetry, and a web dashboard for viewing, fil
 
 | Folder | What it is | Built with |
 | --- | --- | --- |
-| [`backend/`](backend/README.md) | The API | Python, FastAPI, in-memory SQLite |
-| [`frontend/`](frontend/README.md) | The dashboard, plus a mock API | React, TypeScript, Vite |
+| [`telemetry-backend/`](telemetry-backend/README.md) | The API | Python, FastAPI, in-memory SQLite |
+| [`telemetry-frontend/`](telemetry-frontend/README.md) | The dashboard, plus a mock API | React, TypeScript, Vite |
 
 Each folder has its own README with more detail.
 
@@ -20,7 +20,7 @@ You need Python 3.11 or newer, and Node.js 22.12 or newer (22, 24 or 26). The AP
 **Terminal 1, the API:**
 
 ```sh
-cd backend
+cd telemetry-backend
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -30,7 +30,7 @@ uvicorn app.main:app --reload
 **Terminal 2, the dashboard:**
 
 ```sh
-cd frontend
+cd telemetry-frontend
 npm install
 npm start
 ```
@@ -44,7 +44,8 @@ While it runs, the dashboard can also be opened from other devices on the same n
 This replaces terminal 1 and needs only Docker, not Python:
 
 ```sh
-docker build -t telemetry-api backend
+cd telemetry-backend
+docker build -t telemetry-api .
 docker run --rm -p 8000:8000 telemetry-api
 ```
 
@@ -53,7 +54,7 @@ docker run --rm -p 8000:8000 telemetry-api
 The mock API needs only Node.js and starts with 12 sample entries. If the dashboard is already running, stop it first with Ctrl+C.
 
 ```sh
-cd frontend
+cd telemetry-frontend
 npm install
 npm run start:mock
 ```
@@ -64,7 +65,7 @@ Then open http://localhost:5173.
 
 Neither set of tests needs a running server.
 
-**API**, from `backend/` with the virtual environment active:
+**API**, from `telemetry-backend/` with the virtual environment active:
 
 ```sh
 python -m pytest
@@ -72,7 +73,7 @@ python -m pytest
 
 The tests cover every endpoint, filtering, pagination and the validation rules. To run them in Docker instead, build the image as above, then run `docker run --rm telemetry-api python -m pytest`.
 
-**Dashboard**, from `frontend/` after `npm install`:
+**Dashboard**, from `telemetry-frontend/` after `npm install`:
 
 ```sh
 npm test
@@ -103,7 +104,7 @@ npm run test:e2e
 | `GET /telemetry/:id` | Get one entry. |
 | `DELETE /telemetry/:id` | Delete one entry. |
 
-The [API README](backend/README.md) has example requests, status codes and error formats.
+The [API README](telemetry-backend/README.md) has example requests, status codes and error formats.
 
 ## Approach
 
